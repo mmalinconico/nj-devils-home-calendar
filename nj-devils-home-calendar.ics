@@ -1,0 +1,271 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Fan Calendar//NJ Devils Home Games//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:New Jersey Devils Home Games
+X-WR-TIMEZONE:America/New_York
+REFRESH-INTERVAL;VALUE=DURATION:PT24H
+X-PUBLISHED-TTL:PT24H
+BEGIN:VEVENT
+UID:nhl-2026020496@nj-devils-home-calendar
+DTSTART:20261210T000000Z
+DTEND:20261210T030000Z
+SUMMARY:Detroit Red Wings @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+X-NHL-COMPLETED:TRUE
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020539@nj-devils-home-calendar
+DTSTART:20261216T000000Z
+DTEND:20261216T030000Z
+SUMMARY:New York Rangers @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020553@nj-devils-home-calendar
+DTSTART:20261218T003000Z
+DTEND:20261218T033000Z
+SUMMARY:Toronto Maple Leafs @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020567@nj-devils-home-calendar
+DTSTART:20261219T170000Z
+DTEND:20261219T200000Z
+SUMMARY:Boston Bruins @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020581@nj-devils-home-calendar
+DTSTART:20261221T000000Z
+DTEND:20261221T030000Z
+SUMMARY:Nashville Predators @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020616@nj-devils-home-calendar
+DTSTART:20261228T000000Z
+DTEND:20261228T030000Z
+SUMMARY:Boston Bruins @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020695@nj-devils-home-calendar
+DTSTART:20270108T000000Z
+DTEND:20270108T030000Z
+SUMMARY:Columbus Blue Jackets @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020709@nj-devils-home-calendar
+DTSTART:20270109T170000Z
+DTEND:20270109T200000Z
+SUMMARY:Chicago Blackhawks @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020763@nj-devils-home-calendar
+DTSTART:20270117T000000Z
+DTEND:20270117T030000Z
+SUMMARY:New York Islanders @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020787@nj-devils-home-calendar
+DTSTART:20270120T000000Z
+DTEND:20270120T030000Z
+SUMMARY:Dallas Stars @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020801@nj-devils-home-calendar
+DTSTART:20270122T000000Z
+DTEND:20270122T030000Z
+SUMMARY:Tampa Bay Lightning @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020828@nj-devils-home-calendar
+DTSTART:20270125T000000Z
+DTEND:20270125T030000Z
+SUMMARY:Washington Capitals @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020838@nj-devils-home-calendar
+DTSTART:20270127T000000Z
+DTEND:20270127T030000Z
+SUMMARY:Seattle Kraken @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020968@nj-devils-home-calendar
+DTSTART:20270220T183000Z
+DTEND:20270220T213000Z
+SUMMARY:Buffalo Sabres @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026020993@nj-devils-home-calendar
+DTSTART:20270224T003000Z
+DTEND:20270224T033000Z
+SUMMARY:Carolina Hurricanes @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026021045@nj-devils-home-calendar
+DTSTART:20270303T000000Z
+DTEND:20270303T030000Z
+SUMMARY:Ottawa Senators @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026021063@nj-devils-home-calendar
+DTSTART:20270306T000000Z
+DTEND:20270306T030000Z
+SUMMARY:Vegas Golden Knights @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026021164@nj-devils-home-calendar
+DTSTART:20270318T230000Z
+DTEND:20270319T020000Z
+SUMMARY:Pittsburgh Penguins @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026021180@nj-devils-home-calendar
+DTSTART:20270320T230000Z
+DTEND:20270321T020000Z
+SUMMARY:Toronto Maple Leafs @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026021198@nj-devils-home-calendar
+DTSTART:20270323T230000Z
+DTEND:20270324T020000Z
+SUMMARY:Philadelphia Flyers @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026021244@nj-devils-home-calendar
+DTSTART:20270329T230000Z
+DTEND:20270330T020000Z
+SUMMARY:Carolina Hurricanes @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026021259@nj-devils-home-calendar
+DTSTART:20270331T233000Z
+DTEND:20270401T023000Z
+SUMMARY:Minnesota Wild @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026021291@nj-devils-home-calendar
+DTSTART:20270404T203000Z
+DTEND:20270404T233000Z
+SUMMARY:Florida Panthers @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026021303@nj-devils-home-calendar
+DTSTART:20270406T233000Z
+DTEND:20270407T023000Z
+SUMMARY:Tampa Bay Lightning @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026021318@nj-devils-home-calendar
+DTSTART:20270408T230000Z
+DTEND:20270409T020000Z
+SUMMARY:New York Islanders @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+BEGIN:VEVENT
+UID:nhl-2026021335@nj-devils-home-calendar
+DTSTART:20270410T220000Z
+DTEND:20270411T010000Z
+SUMMARY:Pittsburgh Penguins @ New Jersey Devils
+LOCATION:Prudential Center
+DESCRIPTION:NHL regular season. Start time as published by the NHL.
+DTSTAMP:20261211T032648Z
+SEQUENCE:0
+END:VEVENT
+END:VCALENDAR
