@@ -83,7 +83,7 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(len(load_schedules(summer,fetch=fetch)),2)
         result=generate(load_schedules(summer,fetch=fetch),summer)
         self.assertEqual(result.count('BEGIN:VEVENT'),42)
-        october=dt.datetime(2027,10,1,tzinfo=UTC)
+        october=dt.datetime(2027,10,1,12,tzinfo=UTC)
         self.assertEqual(load_schedules(october,fetch=fetch),[new])
         self.assertEqual(generate([new],october,result),result)
         def unavailable(season):
