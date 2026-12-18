@@ -1,6 +1,6 @@
 import datetime as dt
 import unittest
-from generate_calendar import generate, event_body, select_games, UTC
+from generate_calendar import generate, event_body, select_games, load_schedules, UTC
 
 NOW = dt.datetime(2026,12,10,20,tzinfo=UTC)
 NJD = {'abbrev':'NJD','placeName':{'default':'New Jersey'},'commonName':{'default':'Devils'}}
@@ -71,5 +71,25 @@ class CalendarTests(unittest.TestCase):
         result=generate(data(),NOW)
         self.assertNotIn('\n',result.replace('\r\n',''))
         self.assertTrue(all(len(l.encode())<=75 for l in result.split('\r\n')))
+
+    def test_rollover(self):
+        old = data()
+        new = {'games':[dict(g, season=20272028, id=g['id']+1000000,
+                             gameDate='2027-10-15', startTimeUTC='2027-10-15T23:00:00Z')
+                        for g in old['games']]}
+        summer = dt.datetime(2027,7,15,tzinfo=UTC)
+        def fetch(season):
+            return {20262027:old,20272028:new}[season]
+        self.assertEqual(len(load_schedules(summer,fetch=fetch)),2)
+        result=generate(load_schedules(summer,fetch=fetch),summer)
+        self.assertEqual(result.count('BEGIN:VEVENT'),42)
+        october=dt.datetime(2027,10,1,tzinfo=UTC)
+        self.assertEqual(load_schedules(october,fetch=fetch),[new])
+        self.assertEqual(generate([new],october,result),result)
+        def unavailable(season):
+            return old if season==20262027 else {'games':[]}
+        self.assertEqual(load_schedules(summer,fetch=unavailable),[old])
+        with self.assertRaises(ValueError):
+            load_schedules(summer,result,fetch=unavailable)
 
 if __name__=='__main__':unittest.main()

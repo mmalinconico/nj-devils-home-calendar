@@ -1,12 +1,11 @@
-"""Generate the 2026–27 Devils regular-season and playoff home calendar from NHL data."""
+"""Generate the rolling Devils regular-season and playoff home calendar from NHL data."""
 import datetime as dt
 import json
 from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-SEASON = 20262027
-URL = f'https://api-web.nhle.com/v1/club-schedule-season/NJD/{SEASON}'
+URL = 'https://api-web.nhle.com/v1/club-schedule-season/NJD/{}'
 OUTPUT = Path('nj-devils-home-calendar.ics')
 UTC = dt.timezone.utc
 ET = ZoneInfo('America/New_York')
@@ -36,9 +35,14 @@ def name(team):
     return team['placeName']['default'] + ' ' + team['commonName']['default']
 
 
-def select_games(data):
+def select_games(data, season=None):
+    if season is None:
+        seasons = {g['season'] for g in data['games'] if g['gameType'] == 2}
+        if len(seasons) != 1:
+            raise ValueError('Expected one regular season')
+        season = seasons.pop()
     games = data['games']
-    regular = [g for g in games if g['gameType'] == 2 and g['season'] == SEASON]
+    regular = [g for g in games if g['gameType'] == 2 and g['season'] == season]
     # The 2026–27 schedule has 84 regular-season games, 42 designated home.
     if len(regular) != 84 or len({g['id'] for g in regular}) != 84:
         raise ValueError('Incomplete or duplicate regular-season schedule')
@@ -47,7 +51,7 @@ def select_games(data):
     home = [g for g in regular if g['homeTeam']['abbrev'] == 'NJD']
     if len(home) != 42:
         raise ValueError('Incomplete home schedule')
-    playoffs = [g for g in games if g['gameType'] == 3 and g['season'] == SEASON]
+    playoffs = [g for g in games if g['gameType'] == 3 and g['season'] == season]
     eligible = regular + playoffs
     if len({g['id'] for g in eligible}) != len(eligible):
         raise ValueError('Duplicate game IDs')
@@ -119,8 +123,11 @@ def generate(data, now, previous=''):
              'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:New Jersey Devils Home Games',
              'X-WR-TIMEZONE:America/New_York', 'REFRESH-INTERVAL;VALUE=DURATION:PT24H', 'X-PUBLISHED-TTL:PT24H']
     events = []
-    selected = select_games(data)
-    present = {'UID:nhl-'+str(g['id'])+'@nj-devils-home-calendar' for g in data['games']}
+    schedules = data if isinstance(data, list) else [data]
+    selected = [g for schedule in schedules for g in select_games(schedule)]
+    if len({g['id'] for g in selected}) != len(selected):
+        raise ValueError('Duplicate games across seasons')
+    present = {'UID:nhl-'+str(g['id'])+'@nj-devils-home-calendar' for schedule in schedules for g in schedule['games']}
     for g in selected:
         body = event_body(g, now)
         if body is None:
@@ -145,12 +152,47 @@ def generate(data, now, previous=''):
     return '\r\n'.join(map(fold, lines))+'\r\n'
 
 
-def main():
-    request = Request(URL, headers={'User-Agent': 'DevilsHomeCalendar/1.0', 'Accept': 'application/json'})
+def season_id(year):
+    return year * 10000 + year + 1
+
+
+def fetch_season(season):
+    request = Request(URL.format(season), headers={'User-Agent': 'DevilsHomeCalendar/1.0', 'Accept': 'application/json'})
     with urlopen(request, timeout=45) as response:
-        data = json.load(response)
+        return json.load(response)
+
+
+def load_schedules(now, previous='', fetch=fetch_season):
+    from urllib.error import HTTPError
+    local = now.astimezone(ET)
+    # July–September: retain the prior season while probing the new schedule.
+    year = local.year if local.month >= 10 else local.year - 1
+    required = season_id(year)
+    candidate = season_id(year + 1)
+    primary = fetch(required)
+    select_games(primary, required)
+    schedules = [primary]
+    if local.month >= 6 and local.month <= 9:
+        # Once published, the next season must not disappear on a failed fetch.
+        published = any(uid.startswith('UID:nhl-'+str(year+1)) for uid in previous_events(previous))
+        try:
+            upcoming = fetch(candidate)
+        except HTTPError as exc:
+            if published or exc.code not in (404, 400):
+                raise
+        else:
+            regular = [g for g in upcoming['games'] if g['gameType'] == 2]
+            if regular or published:
+                select_games(upcoming, candidate)
+                schedules.append(upcoming)
+    return schedules
+
+
+def main():
+    now = dt.datetime.now(UTC)
     old = OUTPUT.read_text(encoding='utf-8') if OUTPUT.exists() else ''
-    result = generate(data, dt.datetime.now(UTC), old)
+    data = load_schedules(now, old)
+    result = generate(data, now, old)
     from icalendar import Calendar
     parsed = Calendar.from_ical(result)
     events = list(parsed.walk('VEVENT'))
