@@ -1,4 +1,4 @@
-# New Jersey Devils Home Games
+# New Jersey Devils Home Games Calendar
 
 Unofficial iCalendar subscription for the Devils regular-season and playoff home games at Prudential Center. Away, neutral-site and preseason games are excluded. Games have a three-hour estimated duration; completed games remain for seven days after their estimated end. Confirmed completed games missing from the API are retained within that window. NHL game IDs remain stable across reschedules. UTC event times display in the subscriber's local time zone. No scores or alarms are included.
 
